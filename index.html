@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193b35">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>英魂传 · 世界设定档案</title>
+  <link rel="stylesheet" href="styles.css?v=20261216j">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">魂</div><div><strong>英魂传</strong><span>世界设定档案</span></div></div>
+      <div class="source-pill"><span class="dot"></span><span id="source-version">正在载入设定稿…</span></div>
+      <label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="搜索人物、地点、概念…" autocomplete="off"><kbd>/</kbd></label>
+      <div class="nav-caption">浏览</div>
+      <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span>寰宇首页</button>
+      <button class="nav-link" data-view="universe"><span class="nav-icon">✦</span>我们的宇宙</button>
+      <button class="nav-link" data-view="worldmap"><span class="nav-icon">◎</span>本世界地图</button>
+      <button class="nav-link" data-view="catalog"><span class="nav-icon">☷</span>设定目录 <span id="chapter-count" class="nav-count"></span></button>
+      <button class="nav-link" data-view="notes"><span class="nav-icon">✎</span>我的补充 <span id="note-count" class="nav-count"></span></button>
+      <div class="nav-caption chapter-caption">章节索引</div>
+      <nav id="chapter-nav" class="chapter-nav"></nav>
+      <div class="sidebar-bottom"><span class="mini-leaf">✳</span><span>源流未定，故事仍在生长</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>档案室</span><span class="crumb-sep">/</span><strong id="breadcrumb-current">世界总览</strong></div>
+        <div class="top-actions"><button class="quiet-button" id="export-btn" data-action="export" title="导出网页补充">导出补充</button><button class="quiet-button" id="import-btn" data-action="import" title="导入之前导出的补充">导入</button><input type="file" id="import-file" accept="application/json" hidden><button class="primary-button" id="add-btn" data-action="add"><span>＋</span> 新增设定</button></div>
+      </header>
+      <section id="search-results" class="search-results" hidden></section>
+      <section id="view-root" class="view-root"></section>
+      <footer class="footer"><span>设定来源：<span id="footer-source"></span></span><span>网页补充保存在当前浏览器；原 Word 文档保持不变。</span></footer>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head"><div><div class="eyebrow">补充世界设定</div><h2 id="modal-title">新增一条设定</h2></div><button class="icon-button" id="close-modal" aria-label="关闭">×</button></div>
+      <form id="note-form">
+        <label>标题<input name="title" required maxlength="100" placeholder="例如：东域的林约议事"></label>
+        <div class="form-row"><label>归属章节<select name="chapter" id="chapter-select"></select></label><label>状态<select name="status"><option value="proposal">待定提案</option><option value="confirmed">已确认</option><option value="question">待讨论</option></select></label></div>
+        <label>设定内容<textarea name="body" required rows="7" placeholder="写下想补充的设定、因果或问题…"></textarea></label>
+        <div class="modal-foot"><span>仅保存到本浏览器，可随时导出备份。</span><button class="primary-button" type="submit">保存补充</button></div>
+      </form>
+    </section>
+  </div>
+  <script src="data.js?v=20261216j"></script>
+  <script src="app.js?v=20261216j"></script>
+</body>
+</html>
