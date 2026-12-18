@@ -60,22 +60,22 @@
       {body:'world',name:'本世界',small:'环壤 · 未化实',x:52,y:51,size:'main'}
     ];
     return '<section class="cosmos-stage universe-stage"><canvas class="cosmos-canvas" aria-hidden="true"></canvas><div class="nebula-cloud cloud-one"></div><div class="nebula-cloud cloud-two"></div><div class="nebula-cloud cloud-three"></div>'+
-      '<div class="cosmos-header"><a class="cosmos-brand" href="#" data-view="overview"><span class="brand-sigil">魂</span><span><strong>英魂传</strong><small>寰宇观测档案</small></span></a><div class="cosmos-search"><span>⌕</span><input id="cosmos-search" type="search" placeholder="寻找人物、地点、概念…" autocomplete="off"></div><div class="cosmos-actions"><button data-view="overview">← 奇点</button><button data-view="catalog">设定目录</button><button data-view="notes">我的补充 <span>'+notes.length+'</span></button><button data-action="export">导出</button><button data-action="import">导入</button></div></div>'+
+      '<div class="cosmos-header"><a class="cosmos-brand" href="#" data-view="overview"><span class="brand-sigil">魂</span><span><strong>英魂传</strong><small>寰宇观测档案</small></span></a><div class="cosmos-search"><span>⌕</span><input id="cosmos-search" type="search" placeholder="寻找人物、地点、概念…" autocomplete="off"></div><div class="cosmos-actions"><button data-view="overview">← 奇点群</button><button data-view="catalog">设定目录</button><button data-view="notes">我的补充 <span>'+notes.length+'</span></button><button data-action="export">导出</button><button data-action="import">导入</button></div></div>'+
       '<div class="cosmos-title"><div class="cosmos-eyebrow"><i></i>我们的宇宙 · 寰宇中的一条线</div><h1>我们的宇宙。</h1><p>寰宇里多的是世界；这一条线上有本世界，也有拾荒者、播火者、游离层住民这些宇宙级势力。<br>点亮一枚星体，进入它所承载的设定。</p></div>'+
       '<div class="cosmos-hint"><span class="hint-orbit"></span><span>选择一枚星体</span><small>本世界 · 拾荒者 · 播火者 · 游离层住民</small></div>'+
       '<div class="distant-world distant-one" aria-hidden="true"></div><div class="distant-world distant-two" aria-hidden="true"></div><div class="distant-world distant-three" aria-hidden="true"></div>'+
       orbs.map(o=>'<button class="archive-orb '+o.size+'" style="--x:'+o.x+'%;--y:'+o.y+'%" data-body="'+o.body+'" aria-label="打开'+esc(o.name)+'"><span class="planet-glyph '+o.body+'"><i></i><b></b><em></em></span><span class="orb-caption"><strong>'+esc(o.name)+'</strong><small>'+esc(o.small)+'</small></span></button>').join('')+
-      '<div class="cosmos-footer"><span>设定来源：'+esc(data.source)+'</span><span>宇宙级档案 · 由奇点而来</span><button class="cosmos-add" data-action="add">＋ 记录一条新设定</button></div></section>';
+      '<div class="cosmos-footer"><span>设定来源：'+esc(data.source)+'</span><span>宇宙级档案 · 由无数奇点之一而来</span><button class="cosmos-add" data-action="add">＋ 记录一条新设定</button></div></section>';
   }
   function singularityHome(){
     return '<section class="cosmos-stage"><canvas class="cosmos-canvas" aria-hidden="true"></canvas><div class="nebula-cloud cloud-one"></div><div class="nebula-cloud cloud-two"></div><div class="nebula-cloud cloud-three"></div>'+
       '<div class="cosmos-header"><a class="cosmos-brand" href="#" data-view="overview"><span class="brand-sigil">魂</span><span><strong>英魂传</strong><small>寰宇观测档案</small></span></a><div class="cosmos-search"><span>⌕</span><input id="cosmos-search" type="search" placeholder="寻找人物、地点、概念…" autocomplete="off"></div><div class="cosmos-actions"><button data-view="catalog">设定目录</button><button data-view="notes">我的补充 <span>'+notes.length+'</span></button><button data-planet="origin">源与寰宇</button><button data-action="export">导出</button><button data-action="import">导入</button></div></div>'+
-      '<div class="cosmos-title"><div class="cosmos-eyebrow"><i></i>《英魂传》世界观 · '+esc(data.version)+'</div><h1>寰宇仍在呼吸。</h1><p>奇点每跳一下，源就顺着线流向无数位面。<br>我们只点亮其中一条——那是故事发生的位面。</p></div>'+
-      '<div class="cosmos-hint"><span class="hint-orbit"></span><span>点亮的那一条</span><small>点开它，进入我们的宇宙</small></div>'+
+      '<div class="cosmos-title"><div class="cosmos-eyebrow"><i></i>《英魂传》世界观 · '+esc(data.version)+'</div><h1>寰宇仍在呼吸。</h1><p>无数奇点各自跳动，源顺着各自的线流向无数位面。<br>我们只点亮其中一条——那是故事发生的位面。</p></div>'+
+      '<div class="cosmos-hint"><span class="hint-orbit"></span><span>无数奇点中的一条</span><small>点开它，进入我们的宇宙</small></div>'+
       '<div class="distant-world distant-one" aria-hidden="true"></div><div class="distant-world distant-two" aria-hidden="true"></div><div class="distant-world distant-three" aria-hidden="true"></div>'+
       '<button class="archive-orb medium" style="--x:80%;--y:21%" data-body="bureau" aria-label="打开时空管理局"><span class="planet-glyph bureau"><i></i><b></b><em></em></span><span class="orb-caption"><strong>时空管理局</strong><small>寰宇级势力 · 登记 · 评估</small></span></button>'+
       '<button class="archive-orb main" style="--x:64%;--y:35%" data-body="universe" aria-label="打开我们的宇宙"><span class="planet-glyph world"><i></i><b></b><em></em></span><span class="orb-caption"><strong>我们的宇宙</strong><small>寰宇中的一条线</small></span></button>'+
-      '<div class="cosmos-footer"><span>设定来源：'+esc(data.source)+'</span><span>一次跳动 · 无数线 · 一条亮着</span><button class="cosmos-add" data-action="add">＋ 记录一条新设定</button></div></section>';
+      '<div class="cosmos-footer"><span>设定来源：'+esc(data.source)+'</span><span>奇点无数 · 各自跳动 · 一条亮着</span><button class="cosmos-add" data-action="add">＋ 记录一条新设定</button></div></section>';
   }
   function worldmapSvg(){return `<svg class="worldmap-svg" viewBox="0 0 1000 780" role="img" aria-label="本世界粗略地图">
     <defs>
@@ -272,11 +272,11 @@
   function drawCosmos(canvas){
     if(cosmosFrame)cancelAnimationFrame(cosmosFrame);if(!canvas)return;
     const ctx=canvas.getContext('2d'),reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let w=0,h=0,stars=[],branches=[],mainSegs=[],cx=0,cy=0,nextSpawn=0;
-    const MAX_BRANCHES=30,SEED_BRANCHES=22;
+    let w=0,h=0,stars=[],branches=[],mainSegs=[],hearts=[],cx=0,cy=0,nextSpawn=0;
+    const MAX_BRANCHES=38,SEED_BRANCHES=28;
 
-    function heartbeat(sec){
-      const period=1.9;let ph=sec/period;ph-=Math.floor(ph);
+    function heartbeat(sec,period=1.9,phase=0){
+      let ph=(sec+phase)/period;ph-=Math.floor(ph);
       const b=(c,wid)=>Math.exp(-Math.pow((ph-c)/wid,2));
       return Math.min(1,.95*b(.05,.03)+.6*b(.24,.034));
     }
@@ -284,9 +284,11 @@
 
     function makeBranch(t,initial){
       const segs=[];const maxDim=Math.max(w,h);
-      const rootHue=Math.random()*360;
+      const heartIndex=Math.floor(Math.random()*Math.max(1,hearts.length));
+      const heart=hearts[heartIndex]||{x:cx,y:cy,size:1,hue:42,main:true};
+      const rootHue=(heart.hue+rand(-18,18)+360)%360;
       const rootAng=Math.random()*Math.PI*2;
-      const len=(.13+.19*Math.random())*maxDim;
+      const len=(.13+.19*Math.random())*maxDim*heart.size;
       const baseAlpha=.2+.26*Math.random();
       const grow=(x,y,a,l,hue,depth,alpha)=>{
         let px=x,py=y,pa=a;
@@ -303,8 +305,8 @@
           }
         }
       };
-      grow(cx,cy,rootAng,len,rootHue,0,baseAlpha);
-      return {segs,hue:rootHue,freq:rand(.08,.55),phase:Math.random()*6.283,born:initial?t-rand(5,70):t,expire:t+(initial?rand(8,85):rand(25,90)),twinkle:rand(.4,1.3)};
+      grow(heart.x,heart.y,rootAng,len,rootHue,0,baseAlpha);
+      return {segs,hue:rootHue,heart:heartIndex,bright:heart.main?1:.68,freq:rand(.08,.55),phase:Math.random()*6.283,born:initial?t-rand(5,70):t,expire:t+(initial?rand(8,85):rand(25,90)),twinkle:rand(.4,1.3)};
     }
 
     function buildMain(){
@@ -342,6 +344,14 @@
       let seed=32891; const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
       stars=Array.from({length:Math.round(w*h/5200)},()=>({x:rnd()*w,y:rnd()*h,r:.35+rnd()*1.35,a:.2+rnd()*.68,phase:rnd()*6.28,speed:.2+rnd()*.8}));
       cx=w*.5; cy=h*.54;
+      // 多心：几颗背景奇点与一颗主奇点；主奇点才连出“我们的宇宙”那条亮线。
+      hearts=[
+        {x:w*.19,y:h*.67,size:.6,period:2.7,phase:1.3,hue:205},
+        {x:w*.83,y:h*.59,size:.54,period:3.3,phase:2.6,hue:286},
+        {x:w*.7,y:h*.82,size:.46,period:2.4,phase:4.1,hue:171},
+        {x:w*.27,y:h*.44,size:.4,period:3.8,phase:5.4,hue:330},
+        {x:cx,y:cy,size:1,period:1.9,phase:0,hue:42,main:true}
+      ];
       branches=[];
       for(let n=0;n<SEED_BRANCHES;n++) branches.push(makeBranch(t,true));
       nextSpawn=t+rand(.8,2.2);
@@ -353,7 +363,6 @@
       const t=now/1000;
       resize(t);
       const maxDim=Math.max(w,h);
-      const hb=reduceMotion?.25:heartbeat(t);
       // 生灭
       if(!reduceMotion){
         branches=branches.filter(b=>t<b.expire+2.6);
@@ -378,7 +387,7 @@
         const pulse=p1*.62+p2*.23+p3*.15;
         const mult=(.3+.7*pulse)*env;
         b.segs.forEach(sg=>{
-          const al=Math.min(.95,sg.alpha*mult);
+          const al=Math.min(.95,sg.alpha*mult*(b.bright??.68));
           if(al<.012)return;
           ctx.strokeStyle='hsla('+sg.hue.toFixed(1)+',76%,'+(56+11*pulse).toFixed(1)+'%,'+al.toFixed(3)+')';
           ctx.lineWidth=sg.width*(.8+.55*pulse);
@@ -386,24 +395,40 @@
         });
       });
 
-      // 奇点（心脏）
-      const glowR=Math.min(w,h)*(.085+.026*hb);
-      const g2=ctx.createRadialGradient(cx,cy,0,cx,cy,glowR);
-      g2.addColorStop(0,'rgba(255,244,214,'+(.95+.05*hb).toFixed(3)+')');
-      g2.addColorStop(.12,'rgba(255,226,170,'+(.45+.25*hb).toFixed(3)+')');
-      g2.addColorStop(.42,'rgba(255,200,120,'+(.12+.08*hb).toFixed(3)+')');
-      g2.addColorStop(1,'rgba(255,200,120,0)');
-      ctx.fillStyle=g2;ctx.beginPath();ctx.arc(cx,cy,glowR,0,Math.PI*2);ctx.fill();
-      const pr=3.4+3*hb;
-      ctx.fillStyle='rgba(255,250,235,.95)';ctx.beginPath();ctx.arc(cx,cy,pr,0,Math.PI*2);ctx.fill();
-      const ringR=Math.min(w,h)*.028+10*hb;
-      ctx.strokeStyle='rgba(255,232,180,'+(.22+.34*hb).toFixed(3)+')';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,ringR,0,Math.PI*2);ctx.stroke();
-      ctx.fillStyle='rgba(255,236,196,.72)';ctx.font='11px "Microsoft YaHei",sans-serif';ctx.textAlign='center';ctx.fillText('奇点',cx,cy+44);
+      // 奇点群：每颗心各自跳动
+      const mainHeart=hearts.find(h=>h.main)||hearts[hearts.length-1];
+      hearts.forEach(heart=>{
+        const hb=reduceMotion?.25:heartbeat(t,heart.period,heart.phase);
+        const glowR=Math.min(w,h)*(heart.main?.085+.026*hb:(.065+.016*hb)*heart.size);
+        const g2=ctx.createRadialGradient(heart.x,heart.y,0,heart.x,heart.y,glowR);
+        if(heart.main){
+          g2.addColorStop(0,'rgba(255,244,214,'+(.95+.05*hb).toFixed(3)+')');
+          g2.addColorStop(.12,'rgba(255,226,170,'+(.45+.25*hb).toFixed(3)+')');
+          g2.addColorStop(.42,'rgba(255,200,120,'+(.12+.08*hb).toFixed(3)+')');
+          g2.addColorStop(1,'rgba(255,200,120,0)');
+        }else{
+          const hue=Math.round(heart.hue);
+          g2.addColorStop(0,'hsla('+hue+',86%,90%,'+(.78+.2*hb).toFixed(3)+')');
+          g2.addColorStop(.2,'hsla('+hue+',78%,70%,'+(.32+.22*hb).toFixed(3)+')');
+          g2.addColorStop(.55,'hsla('+hue+',76%,58%,'+(.08+.07*hb).toFixed(3)+')');
+          g2.addColorStop(1,'hsla('+hue+',76%,58%,0)');
+        }
+        ctx.fillStyle=g2;ctx.beginPath();ctx.arc(heart.x,heart.y,glowR,0,Math.PI*2);ctx.fill();
+        const pr=(heart.main?(3.4+3*hb):(2.4+2.4*hb)*(0.7+0.5*heart.size));
+        ctx.fillStyle=heart.main?'rgba(255,250,235,.95)':'hsla('+Math.round(heart.hue)+',90%,92%,.9)';
+        ctx.beginPath();ctx.arc(heart.x,heart.y,pr,0,Math.PI*2);ctx.fill();
+        const ringR=(heart.main?Math.min(w,h)*.028+10*hb:(Math.min(w,h)*.016+5*hb)*heart.size);
+        ctx.strokeStyle=heart.main?'rgba(255,232,180,'+(.22+.34*hb).toFixed(3)+')':'hsla('+Math.round(heart.hue)+',82%,74%,'+(.16+.22*hb).toFixed(3)+')';
+        ctx.lineWidth=1;ctx.beginPath();ctx.arc(heart.x,heart.y,ringR,0,Math.PI*2);ctx.stroke();
+        if(heart.main){
+          ctx.fillStyle='rgba(255,236,196,.72)';ctx.font='11px "Microsoft YaHei",sans-serif';ctx.textAlign='center';ctx.fillText('奇点群',heart.x,heart.y+44);
+        }
+      });
 
       // 亮着的那一条：我们的宇宙
       ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
       const mp=.55+.45*Math.sin(t*.9+1.2);
-      const pulseMain=reduceMotion?.4:Math.min(1,mp*.6+heartbeat(t)*.5);
+      const pulseMain=reduceMotion?.4:Math.min(1,mp*.6+heartbeat(t,mainHeart.period,mainHeart.phase)*.5);
       mainSegs.forEach(sg=>{
         if(sg.twig){
           ctx.strokeStyle='rgba(255,223,150,'+(.26+.42*pulseMain).toFixed(3)+')';ctx.lineWidth=1+.6*pulseMain;
