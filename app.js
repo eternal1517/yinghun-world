@@ -1,7 +1,8 @@
 (() => {
   const data=window.WORLD_DATA,root=document.getElementById('view-root'),searchResults=document.getElementById('search-results'),modal=document.getElementById('modal');
   const noteKey='yinghun-world-notes-v1';
-  let view='overview',selectedChapter=null,activeSphere=null,activePlanetTab=0,activePlanetChapter=null,filter='all',notes=readNotes(),cosmosFrame=0,activeFaction=null,activeRegion=null;
+  let view='overview',selectedChapter=null,activeSphere=null,activePlanetTab=0,activePlanetChapter=null,filter='all',notes=readNotes(),cosmosFrame=0,activeFaction=null,activeRegion=null,changelogPhase='all',changelogQuery='';
+ const changelogData=window.CHANGELOG_DATA||{entries:[],phases:[],note:''};
   const statusLabel={proposal:'含提案',confirmed:'已确认',reference:'原稿资料',question:'待讨论'};
   const statusClass={proposal:'status-proposal',confirmed:'status-confirmed',reference:'status-reference',question:'status-question'};
   const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -36,7 +37,7 @@
 
   function readNotes(){try{return JSON.parse(localStorage.getItem(noteKey)||'[]')}catch{return []}}
   function saveNotes(){localStorage.setItem(noteKey,JSON.stringify(notes));refreshCounts()}
-  function refreshCounts(){document.getElementById('note-count').textContent=notes.length||'';document.getElementById('chapter-count').textContent=data.chapters.length}
+  function refreshCounts(){document.getElementById('note-count').textContent=notes.length||'';document.getElementById('chapter-count').textContent=data.chapters.length;const cc=document.getElementById('changelog-count');if(cc)cc.textContent=(changelogData.entries||[]).length||''}
   function flatten(items,out=[]){for(const item of items||[]){if(item.items)flatten(item.items,out);else if(item.type==='text')out.push(item.text);else if(item.type==='table')out.push((item.rows||[]).flat().join(' '))}return out}
   function statusBadge(status){return '<span class="status '+(statusClass[status]||statusClass.reference)+'">'+(statusLabel[status]||statusLabel.reference)+'</span>'}
   function applyMode(){if(view!=='overview'&&view!=='universe'&&cosmosFrame){cancelAnimationFrame(cosmosFrame);cosmosFrame=0}const shell=document.querySelector('.app-shell');shell.classList.toggle('cosmos-mode',view==='overview'||view==='universe');shell.classList.toggle('planet-mode',['planet','worldmap','faction','region'].indexOf(view)>=0)}
@@ -205,7 +206,13 @@
   function catalog(){return '<div class="catalog-header"><div><div class="eyebrow">INDEX</div><h1>设定目录</h1><p>按章节浏览总纲，也可用左侧搜索直接定位人物和概念。</p></div><div class="filter-row">'+[['all','全部'],['proposal','含提案'],['reference','原稿资料']].filter(([v])=>v!=='reference'||data.chapters.some(c=>c.status==='reference')).map(([v,l])=>'<button class="filter-chip '+(filter===v?'selected':'')+'" data-filter="'+v+'">'+l+'</button>').join('')+'</div></div><div class="catalog-grid">'+data.chapters.map(chapterCard).join('')+'</div>'}
   function renderItems(items,level=2){return (items||[]).map(item=>{if(item.items){const tag=item.level===3?'h3':'h2';return '<section class="section-block"><'+tag+'>'+esc(item.title)+' '+(item.title.includes('提案')?statusBadge('proposal'):'')+'</'+tag+'>'+renderItems(item.items,level+1)+'</section>'}if(item.type==='table')return '<table>'+item.rows.map((row,ri)=>'<tr>'+row.map(cell=>'<'+(ri===0?'th':'td')+'>'+esc(cell)+'</'+(ri===0?'th':'td')+'>').join('')+'</tr>').join('')+'</table>';const t=item.text||'',cls=/【提案】|（提案）|【待定】|待定：/.test(t)?' class="source-marker"':'';return '<p'+cls+'>'+esc(t)+'</p>'}).join('')}
   function chapterView(index){const ch=data.chapters[index];return '<div class="chapter-view-head"><div class="eyebrow">'+esc(ch.part.replace(/\s+/g,' '))+'</div><h1>'+esc(ch.title)+' '+statusBadge(ch.status)+'</h1><p>'+ch.items.filter(x=>x.items).length+' 个主题 · 来源 '+esc(data.version)+' 总纲</p><div class="chapter-tools"><button class="tiny-button" data-add-to="'+index+'">＋ 给本章加补充</button></div></div>'+renderItems(ch.items)}
-  function notesView(){return '<div class="notes-header"><div><div class="eyebrow">YOUR WORKSPACE</div><h1>我的补充</h1><p>先记录，再决定是否并入总纲。内容只存在本地浏览器，导出 JSON 可备份或分享给勘。</p></div><button class="primary-button" data-action="add">＋ 新增设定</button></div>'+(notes.length?'<div class="notes-list">'+notes.slice().reverse().map((n,ri)=>{const real=notes.length-1-ri;return '<article class="note-card"><div class="chapter-card-top"><span class="eyebrow">'+esc(n.chapterTitle||'个人补充')+'</span>'+statusBadge(n.status)+'</div><h3>'+esc(n.title)+'</h3><p>'+esc(n.body)+'</p><div class="note-card-foot"><span>'+esc(n.created||'刚刚保存')+'</span><div class="note-actions"><button class="tiny-button" data-edit-note="'+real+'">编辑</button><button class="tiny-button" data-delete-note="'+real+'">删除</button></div></div></article>'}).join('')+'</div>':'<div class="empty-state"><strong>还没有个人补充</strong>把未定的点子、角色细节和因果问题先放在这里。<br><br><button class="primary-button" data-action="add">＋ 写下第一条</button></div>')}
+ 
+function changelogStatus(e){return e.siteStatus==='draft'?'<span class="status status-proposal">设定稿待同步</span>':'<span class="status status-confirmed">已同步</span>'}
+function changelogEvidence(e){const ev=e.evidence||{};if(ev.char_delta===undefined)return '回溯依据：'+esc(ev.file||'')+' · 段落 '+(ev.paras??'')+' · 字符 '+(ev.chars??'');const sign=n=>n>0?('+'+n):String(n);return '回溯依据：'+esc(ev.file||'')+' · 字符 '+sign(ev.char_delta)+' · 段落 '+sign(ev.para_delta)+' · 新增段 '+ev.insert_n+' · 删除段 '+ev.delete_n+' · 替换块 '+ev.replace_n}
+function changelogFiltered(){const q=changelogQuery.trim().toLowerCase();return (changelogData.entries||[]).filter(e=>(changelogPhase==='all'||e.phase===changelogPhase)&&(!q||[e.version,e.date,e.title,e.phase,e.summary,...(e.tags||[]),...(e.changes||[])].join(' ').toLowerCase().includes(q))).slice().reverse()}
+function changelogListHtml(){const list=changelogFiltered();if(!list.length)return '<div class="empty-state"><strong>没有匹配的更新记录</strong>换一个关键词，或切回全部阶段。</div>';return list.map(e=>'<article class="changelog-card"><div class="changelog-card-top"><div><span class="changelog-version">'+esc(e.version)+'</span><span class="changelog-date">'+esc(e.date)+'</span></div>'+changelogStatus(e)+'</div><h3>'+esc(e.title)+'</h3><p class="changelog-summary">'+esc(e.summary)+'</p><div class="changelog-tags">'+(e.tags||[]).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><ul class="changelog-changes">'+(e.changes||[]).map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul><div class="changelog-evidence">'+changelogEvidence(e)+'</div></article>').join('')}
+function changelogView(){const phases=['all',...(changelogData.phases||[])];const labels={all:'全部'};return '<div class="changelog-header"><div><div class="eyebrow">CHANGELOG</div><h1>更新日志</h1><p>'+esc(changelogData.note||'')+'</p></div><div class="changelog-meta"><span>站内正文 '+(changelogData.siteVersion||data.version)+'</span><span>最新设定稿 '+(changelogData.latestDraft||'')+'</span></div></div><div class="changelog-tools"><label class="changelog-search"><span>⌕</span><input id="changelog-search" type="search" placeholder="搜索版本、概念、人物…" value="'+esc(changelogQuery)+'" autocomplete="off"></label><div class="filter-row">'+phases.map(p=>'<button class="filter-chip '+(changelogPhase===p?'selected':'')+'" data-changelog-phase="'+esc(p)+'">'+esc(labels[p]||p)+'</button>').join('')+'</div></div><div id="changelog-list" class="changelog-list">'+changelogListHtml()+'</div>'}
+ function notesView(){return '<div class="notes-header"><div><div class="eyebrow">YOUR WORKSPACE</div><h1>我的补充</h1><p>先记录，再决定是否并入总纲。内容只存在本地浏览器，导出 JSON 可备份或分享给勘。</p></div><button class="primary-button" data-action="add">＋ 新增设定</button></div>'+(notes.length?'<div class="notes-list">'+notes.slice().reverse().map((n,ri)=>{const real=notes.length-1-ri;return '<article class="note-card"><div class="chapter-card-top"><span class="eyebrow">'+esc(n.chapterTitle||'个人补充')+'</span>'+statusBadge(n.status)+'</div><h3>'+esc(n.title)+'</h3><p>'+esc(n.body)+'</p><div class="note-card-foot"><span>'+esc(n.created||'刚刚保存')+'</span><div class="note-actions"><button class="tiny-button" data-edit-note="'+real+'">编辑</button><button class="tiny-button" data-delete-note="'+real+'">删除</button></div></div></article>'}).join('')+'</div>':'<div class="empty-state"><strong>还没有个人补充</strong>把未定的点子、角色细节和因果问题先放在这里。<br><br><button class="primary-button" data-action="add">＋ 写下第一条</button></div>')}
   function selectedGroup(){return activeSphere?(activeSphere.groups[Math.min(activePlanetTab,activeSphere.groups.length-1)]||activeSphere.groups[0]):null}
   function planetNoteList(chapterIndex){const matching=notes.map((n,i)=>({n:n,i:i})).filter(x=>x.n.chapterIndex===chapterIndex);if(!matching.length)return '<div class="archive-note-empty"><span>＋</span><div><strong>还没有这部分的网页补充</strong><small>可以先把未定想法记在这里；原稿内容不会被改动。</small></div></div>';return '<div class="archive-note-list">'+matching.map(({n,i})=>'<article class="archive-note"><div class="archive-note-top">'+statusBadge(n.status)+'<div><button data-edit-note="'+i+'">编辑</button><button data-delete-note="'+i+'">删除</button></div></div><h4>'+esc(n.title)+'</h4><p>'+esc(n.body)+'</p></article>').join('')+'</div>'}
   function planetView(){
@@ -229,6 +236,7 @@
     if(view==='faction'){document.getElementById('breadcrumb-current').textContent=(factions[activeFaction]||{}).name||'寰宇';root.innerHTML=factionView(activeFaction);return}
     if(view==='region'){document.getElementById('breadcrumb-current').textContent=(regions[activeRegion]||{}).name||'本世界';root.innerHTML=regionView(activeRegion);return}
     if(view==='planet'){document.getElementById('breadcrumb-current').textContent=activeSphere?activeSphere.title:'档案';root.innerHTML=planetView();return}
+ if(view==='changelog'){document.getElementById('breadcrumb-current').textContent='更新日志';root.innerHTML=changelogView();return}
     document.getElementById('breadcrumb-current').textContent=selectedChapter!==null?data.chapters[selectedChapter].title:(view==='catalog'?'设定目录':'我的补充');
     root.innerHTML=selectedChapter!==null?chapterView(selectedChapter):(view==='catalog'?catalog():notesView());
   }
@@ -253,7 +261,8 @@
     const matches=[];
     data.chapters.forEach((c,i)=>{const all=[c.title,...flatten(c.items)];for(const text of all){if(text.toLowerCase().includes(q)){matches.push({i:i,title:c.title,text:text.replace(/【提案】/g,'')});if(matches.filter(m=>m.i===i).length>=3)break}}});
     notes.forEach((n,i)=>{if((n.title+' '+n.body).toLowerCase().includes(q))matches.push({noteIndex:i,title:n.title,text:n.body})});
-    searchResults.hidden=false;searchResults.innerHTML='<h2>搜索结果 <span style="color:#a8b6c2;font-weight:400">'+matches.length+'</span></h2>'+(matches.length?matches.slice(0,50).map(m=>'<button class="search-hit" '+(m.noteIndex!==undefined?'data-note-result="'+m.noteIndex+'"':'data-result="'+m.i+'"')+'><strong>'+esc(m.title)+'</strong><p>'+esc(m.text.slice(0,220))+'</p></button>').join(''):'<div class="empty-state"><strong>没有找到相关条目</strong>试试更短的词，或换一个说法。</div>');
+ (changelogData.entries||[]).forEach(e=>{const text=[e.summary,...(e.changes||[])].join(' ');if((e.version+' '+e.title+' '+text).toLowerCase().includes(q))matches.push({changelogVersion:e.version,title:'更新日志 '+e.version+' · '+e.title,text:text})});
+    searchResults.hidden=false;searchResults.innerHTML='<h2>搜索结果 <span style="color:#a8b6c2;font-weight:400">'+matches.length+'</span></h2>'+(matches.length?matches.slice(0,50).map(m=>'<button class="search-hit" '+(m.changelogVersion!==undefined?'data-changelog-result="'+esc(m.changelogVersion)+'"':m.noteIndex!==undefined?'data-note-result="'+m.noteIndex+'"':'data-result="'+m.i+'"')+'><strong>'+esc(m.title)+'</strong><p>'+esc(m.text.slice(0,220))+'</p></button>').join(''):'<div class="empty-state"><strong>没有找到相关条目</strong>试试更短的词，或换一个说法。</div>');
   }
   function exportNotes(){const blob=new Blob([JSON.stringify({version:1,source:data.source,notes:notes},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='英魂传_网页补充.json';a.click();URL.revokeObjectURL(a.href)}
   function drawStarfield(canvas){
@@ -452,7 +461,7 @@
   document.getElementById('close-modal').onclick=()=>modal.hidden=true;modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.hidden=true;if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();document.querySelector('.cosmos-mode #cosmos-search, .planet-mode #archive-search, .sidebar #search')?.focus()}});
   document.querySelectorAll('.nav-link').forEach(b=>b.onclick=()=>setView(b.dataset.view));
-  document.addEventListener('input',e=>{if(e.target.matches('#search,#cosmos-search,#archive-search'))runSearch(e.target.value)});
+  document.addEventListener('input',e=>{if(e.target.id==='changelog-search'){changelogQuery=e.target.value;const list=document.getElementById('changelog-list');if(list)list.innerHTML=changelogListHtml();return}if(e.target.matches('#search,#cosmos-search,#archive-search'))runSearch(e.target.value)});
   document.addEventListener('click',e=>{
     const target=e.target.closest('button,a,[data-region],[data-open]');if(!target)return;
     if(target.dataset.view){e.preventDefault();setView(target.dataset.view);return}
@@ -473,7 +482,9 @@
     if(target.dataset.deleteNote!==undefined){deleteNote(Number(target.dataset.deleteNote));return}
     if(target.dataset.noteResult!==undefined){const i=Number(target.dataset.noteResult);setView('notes');editNote(i);return}
     if(target.dataset.result!==undefined){openChapter(Number(target.dataset.result));return}
-    if(target.dataset.filter){filter=target.dataset.filter;render();return}
+    if(target.dataset.changelogPhase){changelogPhase=target.dataset.changelogPhase;render();return}
+ if(target.dataset.changelogResult!==undefined){changelogPhase='all';changelogQuery=target.dataset.changelogResult;setView('changelog');return}
+ if(target.dataset.filter){filter=target.dataset.filter;render();return}
   });
   document.getElementById('import-file').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;const obj=JSON.parse(await file.text());if(!Array.isArray(obj.notes))throw Error();notes=[...notes,...obj.notes];saveNotes();render();alert('补充已导入。')}catch{alert('文件格式不正确，请选择本网页导出的 JSON。')}e.target.value=''};
   function applyHash(){
@@ -488,6 +499,7 @@
     if(parts[0]==='chapter'){openChapter(Number(parts[1]));return true}
     if(parts[0]==='catalog'){setView('catalog');return true}
     if(parts[0]==='notes'){setView('notes');return true}
+ if(parts[0]==='changelog'){setView('changelog');return true}
     return false;
   }
   document.getElementById('source-version').textContent=data.version+' · '+data.chapters.length+' 章';document.getElementById('footer-source').textContent=data.source;refreshCounts();chapterNav();if(!applyHash())render();
