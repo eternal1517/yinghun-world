@@ -12,6 +12,8 @@
 4. 四级 · 区域 / 势力档案页——已定设定摘要 + 地貌与成因（取自第五章）+ 相关章节；游离层页另有边界与侵蚀；东域与稷安可进原有档案星体。
 
 说明：原“源与寰宇”概念档案在一级页顶部的“源与寰宇”按钮中；设定目录、全文检索、我的补充、导入导出 JSON 均保留。
-地址直达：#universe、#worldmap、#region:east、#faction:bureau、#chapter:4、#chapter:11、#changelog。
+地址直达：#universe、#worldmap、#region:east、#faction:bureau、#chapter:4、#chapter:11、#changelog、#livingroom。
+
+客厅展厅：「另一条线 · 晚自习之后」不设一级导航入口；由首页奇点图左下的低调分支进入，或直接打开 #livingroom。公开页只展示静态素材与本地时钟，不放实时数据；页脚「推门进去」指向仅 tailnet 可达的实时门。
 
 注意：网页不会修改原 Word 文档。新增内容保存在当前浏览器的本地存储中。需要与勘交换时，请使用“导出补充”生成 JSON，再把文件发给对方；对方可通过“导入”载入。

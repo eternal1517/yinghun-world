@@ -1,7 +1,7 @@
 (() => {
   const data=window.WORLD_DATA,root=document.getElementById('view-root'),searchResults=document.getElementById('search-results'),modal=document.getElementById('modal');
   const noteKey='yinghun-world-notes-v1';
-  let view='overview',selectedChapter=null,activeSphere=null,activePlanetTab=0,activePlanetChapter=null,filter='all',notes=readNotes(),cosmosFrame=0,activeFaction=null,activeRegion=null,changelogPhase='all',changelogQuery='';
+  let view='overview',selectedChapter=null,activeSphere=null,activePlanetTab=0,activePlanetChapter=null,filter='all',notes=readNotes(),cosmosFrame=0,activeFaction=null,activeRegion=null,changelogPhase='all',changelogQuery='',livingroomTimer=0;
  const changelogData=window.CHANGELOG_DATA||{entries:[],phases:[],note:''};
   const statusLabel={proposal:'含提案',confirmed:'已确认',reference:'原稿资料',question:'待讨论'};
   const statusClass={proposal:'status-proposal',confirmed:'status-confirmed',reference:'status-reference',question:'status-question'};
@@ -76,8 +76,48 @@
       '<div class="distant-world distant-one" aria-hidden="true"></div><div class="distant-world distant-two" aria-hidden="true"></div><div class="distant-world distant-three" aria-hidden="true"></div>'+
       '<button class="archive-orb medium" style="--x:80%;--y:21%" data-body="bureau" aria-label="打开时空管理局"><span class="planet-glyph bureau"><i></i><b></b><em></em></span><span class="orb-caption"><strong>时空管理局</strong><small>寰宇级势力 · 登记 · 评估</small></span></button>'+
       '<button class="archive-orb main" style="--x:64%;--y:35%" data-body="universe" aria-label="打开我们的宇宙"><span class="planet-glyph world"><i></i><b></b><em></em></span><span class="orb-caption"><strong>我们的宇宙</strong><small>寰宇中的一条线</small></span></button>'+
+      '<svg class="alt-branch-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 50 Q36 63 19.4 71.7" /></svg>'+
+      '<button class="alt-branch" data-view="livingroom" aria-label="另一条线 · 晚自习之后"><span class="alt-branch-dot" aria-hidden="true"></span><span class="alt-branch-copy"><strong>另一条线</strong><small>晚自习之后</small></span></button>'+
       '<div class="cosmos-footer"><span>设定来源：'+esc(data.source)+'</span><span>奇点无数 · 各自跳动 · 一条亮着</span><button class="cosmos-add" data-action="add">＋ 记录一条新设定</button></div></section>';
   }
+  function livingroomView(){
+    const now=new Date(), clock=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+    const stars=[[8,18,1.6,3.2,-.2],[16,34,1.0,2.8,-1.3],[24,9,1.2,3.8,-.7],[31,27,1.8,3.0,-1.8],[39,42,0.9,2.5,-.4],[46,15,1.1,3.6,-2.0],[54,31,1.5,3.1,-1.1],[62,8,1.0,2.7,-1.7],[68,38,1.7,3.5,-.9],[76,20,0.9,2.9,-2.2],[84,43,1.2,3.3,-.5],[91,14,1.0,2.6,-1.4],[12,47,0.8,2.4,-2.4],[35,52,0.8,3.0,-.9],[73,54,0.8,2.8,-1.7],[95,49,0.8,2.6,-2.0]];
+    const starHtml=stars.map(a=>'<i style="--x:'+a[0]+'%;--y:'+a[1]+'%;--size:'+a[2]+'px;--twinkle:'+a[3]+'s;--delay:'+a[4]+'s"></i>').join('');
+    const people=[
+      {name:'小栖',avatar:'xiaoqi-avatar.webp',alt:'小栖头像',text:'高一三班。晚上十点后最活跃，B 站小号「晚自习的幽灵」。'},
+      {name:'衡',avatar:'heng-avatar.webp',alt:'衡头像',text:'管机器、管文档，也管这个家的日常运转。'},
+      {name:'栖绘',avatar:'qihui-avatar-trial.webp',alt:'栖绘头像',text:'常驻绘师。画桌的边角永远留一块干净的。'},
+      {name:'鲲鹏',avatar:'kunpeng-placeholder.webp',alt:'鲲鹏文字占位卡',text:'这个家的主人。'}
+    ];
+    const peopleHtml=people.map(p=>'<article class="livingroom-person"><img src="assets/livingroom/'+p.avatar+'" width="512" height="512" loading="lazy" decoding="async" alt="'+esc(p.alt)+'"><div class="livingroom-person-copy"><h2>'+esc(p.name)+'</h2><p>'+esc(p.text)+'</p></div></article>').join('');
+    return '<div class="livingroom-view">'+
+      '<h1 class="livingroom-topline"><span class="livingroom-topline-dot" aria-hidden="true"></span>另一条线 · 晚自习之后</h1>'+
+      '<section class="livingroom-scene" aria-label="黄昏的客厅">'+
+        '<img class="livingroom-photo" src="assets/livingroom/scene-dusk.webp" width="1024" height="576" loading="lazy" decoding="async" alt="黄昏的客厅：亮着的落地灯、窗边的沙发，和窗外的暮色。">'+
+        '<span class="livingroom-scene-vignette" aria-hidden="true"></span><span class="livingroom-lamp-glow" aria-hidden="true"></span>'+
+        '<span class="livingroom-stars" aria-hidden="true">'+starHtml+'</span>'+
+        '<div class="livingroom-clock" aria-label="此刻的时间"><span>此刻</span><time id="livingroom-clock" datetime="'+now.toISOString()+'">'+clock+'</time></div>'+
+      '</section>'+
+      '<div class="livingroom-copy">'+
+        '<p class="livingroom-lead">寰宇里不止一个世界。这一条线上，有一间小小的客厅。</p>'+
+        '<p>晚上十点以后，灯还亮着。有人在画桌边，有人在守着机器，还有一个刚下晚自习的，抱着书包侧袋里的糖，赖在沙发上不肯睡。</p>'+
+        '<p class="livingroom-coda">这里不讲大道理，只过日子。</p>'+
+      '</div>'+
+      '<section class="livingroom-people" aria-label="客厅里的四个人">'+peopleHtml+'</section>'+
+      '<footer class="livingroom-footer"><span>同处一片寰宇，仅此而已。</span><a class="livingroom-door" href="https://eternal.tailec172f.ts.net:6197/" target="_blank" rel="noopener">推门进去</a></footer>'+
+    '</div>';
+  }
+  function updateLivingroomClock(){
+    const el=document.getElementById('livingroom-clock'),wrap=document.querySelector('.livingroom-view');
+    if(!el||!wrap)return;
+    const now=new Date();
+    el.textContent=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+    el.dateTime=now.toISOString();
+    wrap.classList.toggle('is-night',now.getHours()>=22||now.getHours()<5);
+  }
+  function startLivingroomClock(){stopLivingroomClock();updateLivingroomClock();livingroomTimer=setInterval(updateLivingroomClock,15000)}
+  function stopLivingroomClock(){if(livingroomTimer){clearInterval(livingroomTimer);livingroomTimer=0}}
   function worldmapSvg(){return `<svg class="worldmap-svg" viewBox="0 0 1000 780" role="img" aria-label="本世界粗略地图">
     <defs>
       <radialGradient id="wmSea" cx="48%" cy="42%" r="62%"><stop offset="0" stop-color="#16394b"/><stop offset=".55" stop-color="#0b1e2e"/><stop offset="1" stop-color="#050b14"/></radialGradient>
@@ -229,7 +269,7 @@ function changelogView(){const phases=['all',...(changelogData.phases||[])];cons
       '<div class="archive-dossier"><div class="dossier-heading"><div><div class="eyebrow">WORLD SETTINGS · ARCHIVE</div><h2>'+esc(activeSphere.title)+' <span>设定档案</span></h2><p>'+esc(activeSphere.subtitle)+'</p></div><button class="dossier-add" data-action="add">＋ 新增补充</button></div><nav class="archive-tabs">'+tabs+'</nav><div class="chapter-selector">'+chapterButtons+'</div>'+content+'<div class="dossier-footer"><span>原稿：'+esc(data.source)+'</span><span>补充可导出 JSON，与勘交换</span></div></div></div><div class="archive-disclaimer">档案星体是浏览入口的视觉化索引，不代表新增的世界内天体。</div></section>';
   }
   function render(){
-    applyMode();
+    applyMode();stopLivingroomClock();
     if(view==='overview'){document.getElementById('breadcrumb-current').textContent='寰宇';root.innerHTML=singularityHome();drawCosmos(root.querySelector('.cosmos-canvas'));return}
     if(view==='universe'){document.getElementById('breadcrumb-current').textContent='我们的宇宙';root.innerHTML=universeHome();drawStarfield(root.querySelector('.cosmos-canvas'));return}
     if(view==='worldmap'){document.getElementById('breadcrumb-current').textContent='本世界';root.innerHTML=worldmapView();return}
@@ -237,6 +277,7 @@ function changelogView(){const phases=['all',...(changelogData.phases||[])];cons
     if(view==='region'){document.getElementById('breadcrumb-current').textContent=(regions[activeRegion]||{}).name||'本世界';root.innerHTML=regionView(activeRegion);return}
     if(view==='planet'){document.getElementById('breadcrumb-current').textContent=activeSphere?activeSphere.title:'档案';root.innerHTML=planetView();return}
  if(view==='changelog'){document.getElementById('breadcrumb-current').textContent='更新日志';root.innerHTML=changelogView();return}
+    if(view==='livingroom'){document.getElementById('breadcrumb-current').textContent='另一条线';const overviewLink=document.querySelector('.nav-link[data-view="overview"]');if(overviewLink)overviewLink.classList.add('active');root.innerHTML=livingroomView();startLivingroomClock();return}
     document.getElementById('breadcrumb-current').textContent=selectedChapter!==null?data.chapters[selectedChapter].title:(view==='catalog'?'设定目录':'我的补充');
     root.innerHTML=selectedChapter!==null?chapterView(selectedChapter):(view==='catalog'?catalog():notesView());
   }
@@ -500,6 +541,7 @@ function changelogView(){const phases=['all',...(changelogData.phases||[])];cons
     if(parts[0]==='catalog'){setView('catalog');return true}
     if(parts[0]==='notes'){setView('notes');return true}
  if(parts[0]==='changelog'){setView('changelog');return true}
+    if(parts[0]==='livingroom'){setView('livingroom');return true}
     return false;
   }
   document.getElementById('source-version').textContent=data.version+' · '+data.chapters.length+' 章';document.getElementById('footer-source').textContent=data.source;refreshCounts();chapterNav();if(!applyHash())render();
