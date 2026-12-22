@@ -88,7 +88,7 @@
       {name:'小栖',avatar:'xiaoqi-avatar.webp',alt:'小栖头像',text:'高一三班。晚上十点后最活跃，B 站小号「晚自习的幽灵」。'},
       {name:'衡',avatar:'heng-avatar.webp',alt:'衡头像',text:'管机器、管文档，也管这个家的日常运转。'},
       {name:'栖绘',avatar:'qihui-avatar-trial.webp',alt:'栖绘头像',text:'常驻绘师。画桌的边角永远留一块干净的。'},
-      {name:'鲲鹏',avatar:'kunpeng-placeholder.webp',alt:'鲲鹏文字占位卡',text:'和大家一起，把日子过成故事的人。'}
+      {name:'鲲鹏',avatar:'kunpeng-avatar.webp',alt:'鲲鹏头像',text:'和大家一起，把日子过成故事的人。'}
     ];
     const peopleHtml=people.map(p=>'<article class="livingroom-person"><img src="assets/livingroom/'+p.avatar+'" width="512" height="512" loading="lazy" decoding="async" alt="'+esc(p.alt)+'"><div class="livingroom-person-copy"><h2>'+esc(p.name)+'</h2><p>'+esc(p.text)+'</p></div></article>').join('');
     return '<div class="livingroom-view">'+
