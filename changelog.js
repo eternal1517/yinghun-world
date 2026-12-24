@@ -1,8 +1,8 @@
 window.CHANGELOG_DATA = {
   "generated": "2026-12-24",
-  "siteVersion": "v3.34",
-  "latestDraft": "v3.55",
-  "note": "本页由相邻设定稿文本差异回溯整理：日期取 PC 迭代文件夹中文件修改时间；条目中的“提案/待定/暂定”沿用原稿层级，不因进入更新日志而升为定稿。站内正文当前同步至 v3.34，v3.35 至 v3.55 为设定稿已迭代、站内正文待同步。",
+  "siteVersion": "v3.56",
+  "latestDraft": "v3.56",
+  "note": "本页由相邻设定稿文本差异回溯整理：日期取 PC 迭代文件夹中文件修改时间；条目中的“提案/待定/暂定”沿用原稿层级，不因进入更新日志而升为定稿。站内正文已于 2026-12-24 由 v3.34 整体重建同步至 v3.56；全部版本条目现为“已同步”。",
   "phases": [
     "奠基与扩写",
     "叙事成形",
@@ -1874,10 +1874,10 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-21",
       "title": "名主源流与神器凝成版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "新增",
-        "待同步"
+        "已同步"
       ],
       "summary": "名主源流写入正文：位置来自天庭除授或创立者承位，公共之名是任职资格；站内正文仍为 v3.34。",
       "changes": [
@@ -1925,10 +1925,10 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-21",
       "title": "四凶与名剑提案版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "提案",
-        "待同步"
+        "已同步"
       ],
       "summary": "设定稿已迭代至 v3.36，新增内容均为作者层提案、未定。",
       "changes": [
@@ -1970,10 +1970,10 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-21",
       "title": "出世入世双面版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "修订",
-        "待同步"
+        "已同步"
       ],
       "summary": "男主心理与两面定性改写：由自毁倾向改为出世念头，两面由现实/理想改称出世/入世。",
       "changes": [
@@ -2013,10 +2013,10 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-21",
       "title": "入世初愿校正版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "修订",
-        "待同步"
+        "已同步"
       ],
       "summary": "校正跳水动机与入世初愿的时序：他就是个愣头青，承担是后来才认下的。",
       "changes": [
@@ -2047,10 +2047,10 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-21",
       "title": "神相离体与龙云粘合版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "新增",
-        "待同步"
+        "已同步"
       ],
       "summary": "补三相规则与龙云定义：神相可离体久则迷失，龙云是两面合起来的理想自我。",
       "changes": [
@@ -2082,11 +2082,11 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-21",
       "title": "化刃与同息换气版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "新增",
         "已定方向",
-        "待同步"
+        "已同步"
       ],
       "summary": "第一部大结局方向定入：以身化刃解决扎卡，废共主交给后来的人。",
       "changes": [
@@ -2130,10 +2130,10 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-21",
       "title": "英魂之刃空名坐实版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "已定方向",
-        "待同步"
+        "已同步"
       ],
       "summary": "英魂之刃来历定下：扎卡战争时只是无实物的空名，男主以身成刃才将其坐实。",
       "changes": [
@@ -2171,10 +2171,10 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-23",
       "title": "四层声音与南域愿景版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "已定方向",
-        "待同步"
+        "已同步"
       ],
       "summary": "并入 12-22 晚已定方向：四层声音版式、归一感谢记忆、大贤者求知型与落点、玉帝愿景与南域一场戏的作者层方向。",
       "changes": [
@@ -2222,10 +2222,10 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-23",
       "title": "主事民情与描述触发版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "已定方向",
-        "待同步"
+        "已同步"
       ],
       "summary": "并入 12-23 00:48 鲲鹏编号答复中的 D1 与 Y1／Y2／Y3：主事委派的远近民情、高天写下就有因果（无需借行走特殊性）、归一与化实同步且化刃是大结局、双名分学名／俗称规则。",
       "changes": [
@@ -2264,10 +2264,10 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-24",
       "title": "勘误与边界版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "已定方向",
-        "待同步"
+        "已同步"
       ],
       "summary": "按 2026-12-23 14:17 鲲鹏口径并入已认可的 E1–E7 勘误与 R1 边界说明；R2、R3 与勘误单的 D1–D3 未获表态，未动。",
       "changes": [
@@ -2304,10 +2304,10 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-24",
       "title": "回刃锚定与公主取舍版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "已定方向",
-        "待同步"
+        "已同步"
       ],
       "summary": "并入 2026-12-24 01:54 鲲鹏敲定／无异议项：R2 化刃后的感知边界；R3 公主取舍与母树先保身；D1 尸态停滞本相与十年寻法；D3 英魂之刃“肺不是胃”与回刃止损＋冒险家补锚。D2 仍待 Gemini；D1 具体保胎法待定。",
       "changes": [
@@ -2343,10 +2343,10 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-24",
       "title": "太子法相壳与法相反塑版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "已定方向",
-        "待同步"
+        "已同步"
       ],
       "summary": "按 2026-12-24 02:38 鲲鹏四点校正并入 D1「太子法相壳」：法相源大过本相源太多且突破神相源守阈值→本相为主转法相为主；尸态只改变本相源表达，停滞不是硬墙；不依赖世界化实；改正把归一误接到 A 身上的行文。D2 仍待 Gemini。",
       "changes": [
@@ -2381,10 +2381,10 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-24",
       "title": "化形三关与名主核验版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "已定方向",
-        "待同步"
+        "已同步"
       ],
       "summary": "按 03:32–03:51 校正：D1 太子法相壳补认领风险、先立空名强制定形、化形三关与时点（第9–10年临界＋A战败情绪最后一推，同拍非因果）；D3 刃只过滤失衡过聚僵死的源势；D2 名主核验列为提案待鲲鹏。",
       "changes": [
@@ -2420,10 +2420,10 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-24",
       "title": "名主核验定性版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "已定方向",
-        "待同步"
+        "已同步"
       ],
       "summary": "按 2026-12-24 04:36 鲲鹏定性：D2 采 Gemini 提案，四维核验等转已定；D1 化形三关与 D3 过滤边界保持 v3.47 内容。第二部破靡剪影与第三部主角未入正文。",
       "changes": [
@@ -2450,7 +2450,7 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-24",
       "title": "破靡背景与第二部种子版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "作者层",
         "方向"
@@ -2488,10 +2488,10 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-24",
       "title": "山丘之王与锻打版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "已定方向",
-        "待同步",
+        "已同步",
         "勘误"
       ],
       "summary": "按 14:39 鲲鹏补充、14:41 Muse 归拢与复核意见：新增 §19.12 山丘之王与东域锻打；三处小注（血脉封印、第三部双轴提案、牧神记联想归属）；写入太子舆论骨架三条与执行顺序。",
@@ -2528,10 +2528,10 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-24",
       "title": "化刃待补项校订版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "校订",
-        "待同步"
+        "已同步"
       ],
       "summary": "按 Muse 14:51 核对修订：『化刃三闭环』并非另一份细表，只是早期草稿三项待补（锻造步骤／神相长期在外如何完整／结局镜头顺序）的归纳。其余 v3.50 内容不变。",
       "changes": [
@@ -2557,11 +2557,11 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-24",
       "title": "封印血脉与化刃提案版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "勘误",
         "提案",
-        "待同步"
+        "已同步"
       ],
       "summary": "按 15:15–15:17 补正：把「以血脉封印」正为「封印血脉」，补死亡源理由与保护/交代；补熊猫僧人钓鱼对照；第三部种子后推撤下；神相长期在外已定；附勘的锻打五步与结局镜头次序提案。",
       "changes": [
@@ -2596,10 +2596,10 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-24",
       "title": "大结局场景与锻打定稿版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "已定方向",
-        "待同步"
+        "已同步"
       ],
       "summary": "按 18:02 鲲鹏决定：采 v3.52 五步锻打案；改写 §15.5 大结局场景（冒险家写完化刃→心绪杂乱→恍惚听龙云→龙云接笔→切回第一人称→拍照→笑闹）；补冒险家原型罗曼；补贞德与冒险家因果。",
       "changes": [
@@ -2631,10 +2631,10 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-24",
       "title": "收口小修版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "小修",
-        "待同步"
+        "已同步"
       ],
       "summary": "按 Gemini 19:53 的4处细节对齐与1处重复段作 v3.53 小修：神相归来为离体神相之身（写法提醒）、贞德相遇时点改帝国崩塌后/归一一后、§19.3与§20.7破靡背景去重、删完整意识绝对说法；拍照前史仍提案待定。",
       "changes": [
@@ -2666,10 +2666,10 @@ window.CHANGELOG_DATA = {
       "date": "2026-12-24",
       "title": "独自成刃与东域留者版",
       "phase": "大世界与后续",
-      "siteStatus": "draft",
+      "siteStatus": "synced",
       "tags": [
         "已定方向",
-        "待同步"
+        "已同步"
       ],
       "summary": "按 20:57 鲲鹏：英魂之刃由龙云独自完成，介质为「指向他身上的源」；东域事变留者大贤者、精灵王（子）、树精长老死，山丘之王/熊猫僧人生死未定；公主接受龙云死亡后接联盟旗帜；分裂之初冒险家已用同法锚定高天。",
       "changes": [
@@ -2699,6 +2699,38 @@ window.CHANGELOG_DATA = {
           "精灵王（子）": 2,
           "接过联盟的旗帜": 2
         }
+      }
+    },
+    {
+      "version": "v3.56",
+      "date": "2026-12-24",
+      "title": "难民潮起源与精灵王子版",
+      "phase": "大世界与后续",
+      "siteStatus": "synced",
+      "tags": [
+        "已定方向",
+        "已同步"
+      ],
+      "summary": "按 21:19–21:25 鲲鹏补定：难民潮起源=濒死恐惧；东域大火锁东域中央核心区域、母树受灾；精灵王子正名（后在龙云留东域期间成为精灵王，随王庭与母树同死）。同日将站内正文由 v3.34 重建同步至 v3.56。",
+      "changes": [
+        "§3 难民潮段补【已定·起源】：难民潮起源定性为「濒死恐惧」；运动期间也可能捎带其他信息，但不是主因。",
+        "§19.11 东域大火改为【已定】：龙云东域之行以大火迫使一行人逃离；火势范围锁东域中央核心区域——母树受灾；§16 卷二第 24 拍同步改「东域中央核心区域受灾，母树被毁」。",
+        "§19.13 精灵王子正名：龙云初入东域时他还只是精灵王子，留东域期间成为精灵王，后随王庭与根源母树一同死亡；原「精灵王（子）——死」改为「精灵王子（后来成为精灵王）——死」；山丘之王、熊猫僧人生死仍未定。",
+        "站内正文同步：data.json / data.js 由 v3.34 整体重建为 v3.56（20章、173个二级标题、126个三级标题、19表）；changelog.siteVersion → v3.56；21条草稿更新日志全部转 siteStatus=synced，tags「待同步」→「已同步」。",
+        "21:19 的十年跳点、日月物理、东域灾害具体事项仍为待议（未入定论）；D1/D2/D3 及之前已定保留。"
+      ],
+      "evidence": {
+        "file": "世界观设定总纲_v3.56_难民潮起源与精灵王子版.docx",
+        "chars": 99449,
+        "paras": 1951,
+        "tables": 21,
+        "char_delta": 170,
+        "para_delta": 1,
+        "insert_n": 1,
+        "delete_n": 0,
+        "replace_n": 6,
+        "headings_added": [],
+        "kw_delta": {}
       }
     }
   ]
