@@ -210,7 +210,7 @@
 .worldmap-head h1 span{margin-left:10px;font-size:13px;font-weight:400;color:#92a6ba}
 .worldmap-head p{margin:0;color:#9eb0c3;font-size:11px;line-height:1.9;max-width:780px}
 .worldmap-head strong{color:#d8c48f;font-weight:500}
-.worldmap-stage{max-width:900px;margin:8px auto 0}
+.worldmap-stage{max-width:1080px;margin:8px auto 0}
 .worldmap-svg{display:block;width:100%;height:auto;overflow:visible}
 .wm-sea-disk{filter:drop-shadow(0 0 40px #173c5366)}
 .wm-rim{fill:none;stroke:#a5c9de33;stroke-width:1;stroke-dasharray:2 10;pointer-events:none}
@@ -395,3 +395,11 @@
 @media(max-width:1060px){.livingroom-people{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.livingroom-scene{border-radius:16px}.livingroom-copy{margin-top:24px}.livingroom-copy p{font-size:13px;line-height:1.95}.livingroom-copy .livingroom-lead{font-size:21px}.livingroom-copy .livingroom-coda{font-size:16px}.livingroom-people{grid-template-columns:1fr;gap:9px;margin-top:26px}.livingroom-person{padding:12px;gap:11px}.livingroom-person img{width:66px;height:66px;flex-basis:66px;border-radius:17px}.livingroom-footer{flex-direction:column;align-items:flex-start;gap:12px;margin-top:30px}.livingroom-clock{right:10px;bottom:10px;padding:5px 9px}.livingroom-topline{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.alt-branch-line path,.livingroom-lamp-glow,.livingroom-stars i{animation:none}}
+
+/* v3.63 official image world map */
+.worldmap-live{border:1px solid #d8bd8066;border-radius:16px;overflow:hidden;background:#ead9b4;box-shadow:0 20px 70px #000b,0 0 0 5px #e6cf9a0b}
+.worldmap-real{display:block;width:100%;height:auto}
+.worldmap-real .wm-hit{fill:transparent;stroke:transparent;stroke-width:5;vector-effect:non-scaling-stroke;pointer-events:all;transition:fill .2s ease,stroke .2s ease}
+.worldmap-real .wm-region:hover .wm-hit,.worldmap-real .wm-region:focus-visible .wm-hit{fill:#ffe7a82e;stroke:#ffe9b0;filter:drop-shadow(0 0 8px #ffe9b088)}
+.worldmap-real .wm-region:focus-visible{outline:none}
+@media(max-width:700px){.worldmap-live{border-radius:10px}.worldmap-screen .worldmap-legend{font-size:8px}}

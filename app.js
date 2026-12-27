@@ -20,13 +20,13 @@
     tidefolk:{name:'游离层住民',kicker:'宇宙级势力',scope:'宇宙',subtitle:'被废弃的设定自己成了精',glyph:'tidefolk',desc:'被废弃的设定自己成了精；不是敌人，是垃圾场的居民。',keys:['游离层住民']}
   };
   const regions={
-    north:{name:'北域',kicker:'四大域 · 环壤',subtitle:'本相 · 锚',mapTerrain:'冻土 · 荒原 · 沙漠',desc:['风格底色：冻土荒原。主导相：本相。','应对扎卡的路线是“锚”：极端强化肉体与意志，做冲刷中最不易被吸收的存在，代价是寿命与人性。主要组织：冻土诸部（扎卡主战场）。'],chapters:['四域与地理','四域社会']},
-    west:{name:'西域',kicker:'四大域 · 环壤',subtitle:'法相 + 契约',mapTerrain:'多湖海 · 破碎海岸',desc:['风格底色：西欧古典风。主导相：法相 + 契约。','应对扎卡的路线是“共识程序”：法相由可修订的公共定义构成，出错能改，但内耗大。主要组织：各骑士国、联邦国。'],chapters:['四域与地理','四域社会']},
-    east:{name:'东域',kicker:'四大域 · 环壤',subtitle:'神相 · 同息',mapTerrain:'南北多山 · 巨树之森',desc:['风格底色：北欧自然风。主导相：神相。','应对扎卡的路线是“低耗存续”：不与外来源硬碰，缩小自我、融入节律，磨损慢但易被遗忘。主要组织：息谷、森林里的妖精与精灵、德鲁伊。','东域把源称作“源息”，此处推行“同息”：和谐不是没有冲突，是冲突有出口。'],chapters:['四域与地理','四域社会'],archive:'east'},
-    south:{name:'南域',kicker:'四大域 · 环壤',subtitle:'法相 · 正名',mapTerrain:'高原 · 内流盆地 · 沿海平原',desc:['风格底色：中国风。主导相：法相。','应对扎卡的路线是“正名”：封神、谥号、史官、祭祀规格，把认知固定在官方版本上，抗失真。主要组织：天庭。','稷安位于南域东缘，紧邻东域；两地之间隔着最窄的一段游离层支流，有浅滩渡口。'],chapters:['四域与地理','四域社会']},
-    center:{name:'中央大陆',kicker:'世界之心',subtitle:'四块板的焊缝',mapTerrain:'放射状裂开',desc:['中央大陆是四块交汇处：焊缝最密，也最薄。','各域支流汇流之处是中央大陆，即扎卡封印之地，也是本世界的源变之始。'],chapters:['寰宇','历史分期','四域与地理']},
-    sea:{name:'游离层',kicker:'未固定的源',subtitle:'缝里的，球外的',boundary:true,mapTerrain:'四域支流 · 侵蚀带',desc:['四大域之外的区域，学名游离层（世界内旧称炁海，正式名称待定）。','那里充斥着杂乱的源，是未被成体系使用的沉淀层：被遗弃的设定、互相矛盾的版本、死后未被归档的法相残片，以及或许属于其他世界的残骸。扎卡由此而来。'],chapters:['寰宇','四域与地理']},
-    jian:{name:'稷安',kicker:'南域东缘 · 紧邻东域',subtitle:'美食都城 · 饕餮封印之地',mapTerrain:'群山环抱',desc:['享誉天下的美食都城，也是饕餮封印之地与龙云旅程的起点。','位于南域东缘，群山环抱；与东域之间隔着最窄的一段游离层支流，水浅处有渡口与浅滩，往来靠渡船。','封印不靠阵法，靠“城里一直有饭吃”这个被事实支撑的共同信念。'],chapters:['稷安','关键角色'],archive:'jian'},
+    north:{name:'北域',kicker:'四大域 · 底土',subtitle:'本相 · 锚',mapTerrain:'冻土 · 荒原 · 沙漠',desc:['风格底色：冻土荒原。主导相：本相。','应对扎卡的路线是“锚”：极端强化肉体与意志，做冲刷中最不易被吸收的存在，代价是寿命与人性。主要组织：冻土诸部（扎卡主战场）。','北域自称“北地”，把世界叫作“底土”；固定陆地约900万km²，外缘是随源潮与扎卡变动的游离带，不计入稳定面积。','死神旧驻处／破靡流放地在北域深处、靠中墟方向偏东，不压西域；那里不是死亡最初诞生地。'],chapters:['四域与地理','四域社会']},
+    west:{name:'西域',kicker:'四大域 · 诸壤',subtitle:'法相 + 契约',mapTerrain:'多湖海 · 破碎海岸',desc:['风格底色：西欧古典风。主导相：法相 + 契约。','应对扎卡的路线是“共识程序”：法相由可修订的公共定义构成，出错能改，但内耗大。主要组织：各骑士国、联邦国。','西域自称“诸邦”，把世界叫作“诸壤”；陆地约250万km²，多岛国，内海通外海。'],chapters:['四域与地理','四域社会']},
+    east:{name:'东域',kicker:'四大域 · 息壤',subtitle:'神相 · 同息',mapTerrain:'南北多山 · 巨树之森',desc:['风格底色：北欧自然风。主导相：神相。','应对扎卡的路线是“低耗存续”：不与外来源硬碰，缩小自我、融入节律，磨损慢但易被遗忘。主要组织：息谷、森林里的妖精与精灵、德鲁伊。','东域把源称作“源息”，此处推行“同息”：和谐不是没有冲突，是冲突有出口。','东域自称“林海”，把世界叫作“息壤”；约850万km²。母树在东域正中央，王庭在母树里（地图俯视只画树冠）。'],chapters:['四域与地理','四域社会'],archive:'east'},
+    south:{name:'南域',kicker:'四大域 · 环壤',subtitle:'法相 · 正名',mapTerrain:'高原 · 湖盆 · 沿海平原',desc:['风格底色：中国风。主导相：法相。','应对扎卡的路线是“正名”：封神、谥号、史官、祭祀规格，把认知固定在官方版本上，抗失真。主要组织：天庭。','南域自称“天下”，把世界叫作“环壤”；约1000万km²。天庭设在中墟上空。','稷安位于南域东缘，紧邻东域；两地之间隔着最窄的一段游离层支流，有浅滩渡口。'],chapters:['四域与地理','四域社会']},
+    center:{name:'中墟',kicker:'中央 · 约50–100万km²',subtitle:'扎卡封印之地 · 天庭上空',mapTerrain:'放射状裂开 · 黄道十二宫',desc:['中墟是四域交汇处，约50–100万km²；焊缝最密，也最薄。','各域支流汇流之处是中墟，即扎卡封印之地，也是本世界源变之始。','天庭设在中墟上空；黄道十二宫也在中墟，借在封印上举办试炼变相增强封印。'],chapters:['寰宇','历史分期','四域与地理']},
+    sea:{name:'无垠海',kicker:'四域之外 · 世界海面',subtitle:'真实的海 · 沿岸为侵蚀带',boundary:true,mapTerrain:'四域支流 · 侵蚀带',desc:['四域之外的海面称“无垠海”。地图外缘按此标注。','无垠海是真实地名，沿岸浅海仍属侵蚀带；学名“游离层”的未固定源层与之相接，但不与海互替。'],chapters:['寰宇','四域与地理']},
+    jian:{name:'稷安',kicker:'南域东缘 · 紧邻东域',subtitle:'美食都城 · 饕餮封印之地',mapTerrain:'三面环山 · 山间盆地／河谷',desc:['享誉天下的美食都城，也是饕餮封印之地与龙云旅程的起点。','位于南域东缘，三面环山，山间盆地／河谷；主山脉平缓小弯，只一条支脉半环抱盆地，不完整圈城，一面开口朝东。与东域之间隔着最窄的一段游离层支流，水浅处有渡口与浅滩，往来靠渡船。','封印不靠阵法，靠“城里一直有饭吃”这个被事实支撑的共同信念。'],chapters:['稷安','关键角色'],archive:'jian'},
     fifth:{name:'第五块板',kicker:'待定提案',subtitle:'正在长出来的新陆壳',desc:['游离层之外，另有一块正在长出来的陆壳，比四域都年轻。四域的人不知道它存在。','【提案】灭世魔星的流放地可以就放在那里——第二部的故事，是魔星促成新旧大陆的第一次交流，以及两边在磨合里互相伤害。'],chapters:['寰宇'],ghost:true}
   };
   function collectTexts(items,out=[]){for(const it of items||[]){if(it.items)collectTexts(it.items,out);else if(it.type==='text')out.push(it.text);else if(it.type==='table'){for(const row of it.rows||[])out.push(row.join(' / '))}}return out}
@@ -58,7 +58,7 @@
       {body:'tidefolk',name:'游离层住民',small:'弃稿成精',x:28,y:80,size:'small'},
       {body:'seeder',name:'播火者',small:'神话播种',x:70,y:80,size:'small'},
       {body:'scavenger',name:'拾荒者',small:'游离层拾遗',x:88,y:57,size:'small'},
-      {body:'world',name:'本世界',small:'环壤 · 未化实',x:52,y:51,size:'main'}
+      {body:'world',name:'本世界',small:'未化实',x:52,y:51,size:'main'}
     ];
     return '<section class="cosmos-stage universe-stage"><canvas class="cosmos-canvas" aria-hidden="true"></canvas><div class="nebula-cloud cloud-one"></div><div class="nebula-cloud cloud-two"></div><div class="nebula-cloud cloud-three"></div>'+
       '<div class="cosmos-header"><a class="cosmos-brand" href="#" data-view="overview"><span class="brand-sigil">魂</span><span><strong>英魂传</strong><small>寰宇观测档案</small></span></a><div class="cosmos-search"><span>⌕</span><input id="cosmos-search" type="search" placeholder="寻找人物、地点、概念…" autocomplete="off"></div><div class="cosmos-actions"><button data-view="overview">← 奇点群</button><button data-view="catalog">设定目录</button><button data-view="notes">我的补充 <span>'+notes.length+'</span></button><button data-action="export">导出</button><button data-action="import">导入</button></div></div>'+
@@ -118,96 +118,24 @@
   }
   function startLivingroomClock(){stopLivingroomClock();updateLivingroomClock();livingroomTimer=setInterval(updateLivingroomClock,15000)}
   function stopLivingroomClock(){if(livingroomTimer){clearInterval(livingroomTimer);livingroomTimer=0}}
-  function worldmapSvg(){return `<svg class="worldmap-svg" viewBox="0 0 1000 780" role="img" aria-label="本世界粗略地图">
-    <defs>
-      <radialGradient id="wmSea" cx="48%" cy="42%" r="62%"><stop offset="0" stop-color="#16394b"/><stop offset=".55" stop-color="#0b1e2e"/><stop offset="1" stop-color="#050b14"/></radialGradient>
-      <radialGradient id="wmNorth" cx="36%" cy="27%" r="82%"><stop offset="0" stop-color="#c1d8e6"/><stop offset=".42" stop-color="#5f8faa"/><stop offset="1" stop-color="#1b3850"/></radialGradient>
-      <radialGradient id="wmWest" cx="36%" cy="27%" r="82%"><stop offset="0" stop-color="#e8d2b2"/><stop offset=".42" stop-color="#ad8a68"/><stop offset="1" stop-color="#3f2e29"/></radialGradient>
-      <radialGradient id="wmEast" cx="36%" cy="27%" r="82%"><stop offset="0" stop-color="#cfe6c1"/><stop offset=".42" stop-color="#74a580"/><stop offset="1" stop-color="#1f4236"/></radialGradient>
-      <radialGradient id="wmSouth" cx="36%" cy="27%" r="82%"><stop offset="0" stop-color="#ecd6b2"/><stop offset=".42" stop-color="#b48a63"/><stop offset="1" stop-color="#402c28"/></radialGradient>
-      <radialGradient id="wmCenter" cx="36%" cy="27%" r="82%"><stop offset="0" stop-color="#f4e3bc"/><stop offset=".42" stop-color="#c09a69"/><stop offset="1" stop-color="#4a3527"/></radialGradient>
-    </defs>
-    <g class="wm-region wm-sea-region" data-region="sea" aria-label="游离层">
-      <circle class="wm-sea-disk" cx="500" cy="390" r="348" fill="url(#wmSea)"/>
-      <circle class="wm-rim" cx="500" cy="390" r="348"/>
-      <circle class="wm-rim inner" cx="500" cy="390" r="326"/>
-      <text class="wm-sea-label" x="205" y="640">游离层</text>
-      <text class="wm-sea-sub" x="205" y="660">未固定的源</text>
-      <text class="wm-terrain" x="205" y="677">${esc(regions.sea.mapTerrain)}</text>
-    </g>
-    <g class="wm-region" data-region="north" aria-label="北域">
-      <path class="wm-plate" d="M 420 120 C 470 70 580 66 632 120 C 668 158 660 238 616 282 C 574 320 510 318 462 296 C 412 272 380 222 390 174 C 395 152 404 134 420 120 Z" fill="url(#wmNorth)"/>
-      <path class="wm-contour" d="M 430 190 C 470 150 540 132 600 150"/>
-      <text class="wm-name" x="520" y="190">北域</text>
-      <path class="wm-feature" d="M 420 262 C 440 246 462 248 478 262"/>
-      <path class="wm-feature" d="M 456 284 C 478 266 502 268 520 284"/>
-      <path class="wm-feature" d="M 560 262 C 582 246 606 248 624 262"/>
-      <text class="wm-sub" x="520" y="212">本相 · 锚</text>
-      <text class="wm-terrain" x="520" y="231">${esc(regions.north.mapTerrain)}</text>
-    </g>
-    <g class="wm-region" data-region="west" aria-label="西域">
-      <path class="wm-plate" d="M 130 320 C 170 250 270 232 340 268 C 392 296 414 360 396 424 C 380 486 316 534 244 532 C 176 530 122 482 116 418 C 113 380 116 346 130 320 Z" fill="url(#wmWest)"/>
-      <path class="wm-contour" d="M 170 380 C 210 350 280 350 340 390"/>
-      <text class="wm-name" x="250" y="398">西域</text>
-      <path class="wm-feature wm-water" d="M 150 348 C 174 336 196 340 216 348"/>
-      <path class="wm-feature wm-water" d="M 280 468 C 306 456 330 460 352 468"/>
-      <path class="wm-feature wm-water" d="M 140 452 C 164 440 188 444 210 452"/>
-      <text class="wm-sub" x="250" y="420">法相 · 契约</text>
-      <text class="wm-terrain" x="250" y="438">${esc(regions.west.mapTerrain)}</text>
-    </g>
-    <g class="wm-region" data-region="east" aria-label="东域">
-      <path class="wm-plate" d="M 632 300 C 676 244 770 232 836 268 C 888 296 900 360 878 424 C 858 488 792 534 724 528 C 660 522 612 474 606 410 C 602 368 610 330 632 300 Z" fill="url(#wmEast)"/>
-      <path class="wm-contour" d="M 680 360 C 720 330 790 336 846 380"/>
-      <text class="wm-name" x="752" y="398">东域</text>
-      <path class="wm-feature" d="M 630 350 l 18 -32 l 18 32"/>
-      <path class="wm-feature" d="M 662 344 l 22 -38 l 22 38"/>
-      <path class="wm-feature" d="M 830 382 l 18 -30 l 18 30"/>
-      <g class="wm-feature wm-trees"><circle cx="650" cy="446" r="7"/><circle cx="668" cy="458" r="6"/><circle cx="820" cy="468" r="7"/></g>
-      <text class="wm-sub" x="752" y="420">神相 · 同息</text>
-      <text class="wm-terrain" x="752" y="438">${esc(regions.east.mapTerrain)}</text>
-    </g>
-    <g class="wm-region" data-region="south" aria-label="南域">
-      <path class="wm-plate" d="M 430 500 C 470 462 560 452 620 490 C 668 520 690 578 664 632 C 640 682 576 700 512 692 C 448 684 396 640 386 584 C 380 548 396 520 430 500 Z" fill="url(#wmSouth)"/>
-      <path class="wm-contour" d="M 450 590 C 500 560 570 566 620 604"/>
-      <text class="wm-name" x="520" y="600">南域</text>
-      <path class="wm-feature wm-water" d="M 416 530 C 470 510 520 516 560 528 C 600 540 634 530 664 512"/>
-      <ellipse class="wm-feature wm-water" cx="438" cy="644" rx="18" ry="7"/>
-      <text class="wm-sub" x="520" y="622">法相 · 正名</text>
-      <text class="wm-terrain" x="520" y="640">${esc(regions.south.mapTerrain)}</text>
-    </g>
-    <g class="wm-region" data-region="center" aria-label="中央大陆">
-      <path class="wm-plate" d="M 500 330 C 548 334 574 372 568 410 C 560 452 520 470 486 456 C 446 440 420 402 430 364 C 440 332 468 328 500 330 Z" fill="url(#wmCenter)"/>
-      <path class="wm-feature" d="M 500 374 L 500 352"/>
-      <path class="wm-feature" d="M 534 388 L 555 377"/>
-      <path class="wm-feature" d="M 466 392 L 445 384"/>
-      <path class="wm-feature" d="M 528 434 L 548 448"/>
-      <path class="wm-feature" d="M 474 440 L 454 452"/>
-      <text class="wm-name small" x="499" y="397">中央大陆</text>
-      <text class="wm-sub" x="499" y="418">扎卡封印</text>
-      <text class="wm-terrain" x="499" y="433">${esc(regions.center.mapTerrain)}</text>
-    </g>
-    <g class="wm-region wm-jian" data-region="jian" aria-label="稷安">
-      <circle class="wm-jian-ring" cx="612" cy="545" r="11"/>
-      <circle class="wm-jian-dot" cx="612" cy="545" r="4"/>
-      <text class="wm-jian-label" x="630" y="551">稷安</text>
-      <text class="wm-jian-sub" x="630" y="567">第一卷舞台</text>
-      <text class="wm-terrain" x="630" y="581">${esc(regions.jian.mapTerrain)}</text>
-    </g>
-    <g class="wm-region wm-faded" data-region="fifth" aria-label="第五块板（待定）">
-      <circle class="wm-ghost" cx="866" cy="648" r="22"/>
-      <text class="wm-ghost-name" x="866" y="694">第五块板</text>
-    </g>
-  </svg>`
-  }
+  function worldmapSvg363(){return `<svg class="worldmap-svg worldmap-real" viewBox="0 0 1824 1280" role="img" aria-label="《英魂传》世界实绘图：四域、中墟与无垠海">
+    <image href="assets/world-map-v363.jpg?v=20261227" x="0" y="0" width="1824" height="1280" preserveAspectRatio="xMidYMid meet"></image>
+    <g class="wm-region" data-region="north" role="button" tabindex="0" aria-label="打开北域档案"><path class="wm-hit" d="M 300 115 L 1390 92 L 1490 222 L 1240 270 L 1215 402 L 1120 435 L 880 448 L 700 470 L 520 432 L 292 336 Z"></path><title>北域 · 底土｜固定约900万km²</title></g>
+    <g class="wm-region" data-region="west" role="button" tabindex="0" aria-label="打开西域档案"><path class="wm-hit" d="M 55 320 L 300 320 L 528 460 L 520 800 L 230 800 L 64 730 Z"></path><title>西域 · 诸壤｜陆地约250万km²</title></g>
+    <g class="wm-region" data-region="east" role="button" tabindex="0" aria-label="打开东域档案"><path class="wm-hit" d="M 1220 248 L 1505 232 L 1660 300 L 1650 640 L 1530 790 L 1330 900 L 1170 948 L 1118 760 L 1220 520 Z"></path><title>东域 · 息壤｜约850万km²｜母树·王庭</title></g>
+    <g class="wm-region" data-region="south" role="button" tabindex="0" aria-label="打开南域档案"><path class="wm-hit" d="M 58 555 L 390 525 L 700 522 L 1000 558 L 1108 690 L 1050 935 L 900 1015 L 600 1086 L 250 1088 L 96 890 Z"></path><title>南域 · 天下｜环壤｜约1000万km²</title></g>
+    <g class="wm-region" data-region="center" role="button" tabindex="0" aria-label="打开中墟档案"><path class="wm-hit" d="M 745 420 L 1090 420 L 1105 605 L 940 632 L 760 610 Z"></path><title>中墟｜约50–100万km²｜天庭上空·黄道十二宫</title></g>
+    <g class="wm-region" data-region="jian" role="button" tabindex="0" aria-label="打开稷安档案"><path class="wm-hit" d="M 730 744 L 1016 744 L 1016 900 L 730 900 Z"></path><title>稷安｜南域东缘·三面环山｜饕餮</title></g>
+  </svg>`}
   function worldmapView(){
     return '<section class="archive-screen worldmap-screen">'+
-      screenTopbar('universe','我们的宇宙 <span>/</span> 本世界 · 环壤')+
-      '<div class="worldmap-body"><div class="worldmap-head"><div class="eyebrow">WORLD MAP · 环壤</div><h1>本世界 <span>四块还没焊上的板</span></h1><p>一颗还没长完的球。人只住在它已经硬了的地方——四块陆壳围着中央大陆，缝隙里是游离层。四域所有外缘都处在侵蚀带里。<strong>已立档案的地方亮着边，可以点开。</strong></p></div>'+
-      '<div class="worldmap-stage">'+worldmapSvg()+'</div>'+
-      '<div class="worldmap-legend"><span><i class="wl-dot"></i>亮边＝已有设定，可点开</span><span><i class="wl-dash"></i>待长 / 待定</span></div>'+
-      '<div class="worldmap-links"><button class="tiny-button" data-view="catalog">设定目录</button><button class="tiny-button" data-view="notes">我的补充</button><button class="tiny-button" data-planet="origin">源与寰宇档案</button><button class="tiny-button" data-planet="story">人物与故事档案</button><button class="tiny-button" data-open="'+chapterIndexByTitle('四域社会')+'">四域社会</button></div>'+
+      screenTopbar('universe','我们的宇宙 <span>/</span> 本世界')+
+      '<div class="worldmap-body"><div class="worldmap-head"><div class="eyebrow">WORLD MAP · 本世界</div><h1>本世界 <span>四块还没焊上的板</span></h1><p>一颗还没长完的球。四块陆壳围着中墟，四域之外是无垠海。点按图中区域可打开档案，下方也有区域索引。<strong>2026-12-27 世界实绘图。</strong></p></div>'+
+      '<div class="worldmap-stage worldmap-live">'+worldmapSvg363()+'</div>'+
+      '<div class="worldmap-legend"><span><i class="wl-dot"></i>点按地图区域／下方索引打开档案</span><span>稳定陆地约 3050–3100 万 km²（北域变动外缘不计）</span></div>'+
+      '<div class="worldmap-links"><button class="tiny-button" data-region="north">北域</button><button class="tiny-button" data-region="west">西域</button><button class="tiny-button" data-region="east">东域</button><button class="tiny-button" data-region="south">南域</button><button class="tiny-button" data-region="center">中墟</button><button class="tiny-button" data-region="jian">稷安</button><button class="tiny-button" data-region="sea">无垠海</button><button class="tiny-button" data-region="fifth">第五块板（提案）</button><button class="tiny-button" data-view="catalog">设定目录</button><button class="tiny-button" data-view="notes">我的补充</button><button class="tiny-button" data-planet="origin">源与寰宇档案</button><button class="tiny-button" data-planet="story">人物与故事档案</button><button class="tiny-button" data-open="'+chapterIndexByTitle('四域社会')+'">四域社会</button></div>'+
       '</div>'+
-      '<div class="archive-disclaimer">地图只作粗略索引：四块陆壳、中央大陆与游离层的关系、四域地貌与成因均取自第五章；点开各域可看地貌原型｜未定点仍待长成。</div>'+
+      '<div class="archive-disclaimer">2026-12-27 世界实绘图：四域稳定陆地约 3050–3100 万 km²，北域外缘为变动带、不计入；四域之外为无垠海。可点地图区域或下方区域索引打开档案；面积与地名均取自作者层定案。</div>'+
       '</section>';
   }
   function factionView(id){
