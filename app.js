@@ -24,7 +24,7 @@
     west:{name:'西域',kicker:'四大域 · 诸壤',subtitle:'法相 + 契约',mapTerrain:'多湖海 · 破碎海岸',desc:['风格底色：西欧古典风。主导相：法相 + 契约。','应对扎卡的路线是“共识程序”：法相由可修订的公共定义构成，出错能改，但内耗大。主要组织：各骑士国、联邦国。','西域自称“诸邦”，把世界叫作“诸壤”；陆地约250万km²，多岛国，内海通外海。'],chapters:['四域与地理','四域社会']},
     east:{name:'东域',kicker:'四大域 · 息壤',subtitle:'神相 · 同息',mapTerrain:'南北多山 · 巨树之森',desc:['风格底色：北欧自然风。主导相：神相。','应对扎卡的路线是“低耗存续”：不与外来源硬碰，缩小自我、融入节律，磨损慢但易被遗忘。主要组织：息谷、森林里的妖精与精灵、德鲁伊。','东域把源称作“源息”，此处推行“同息”：和谐不是没有冲突，是冲突有出口。','东域自称“林海”，把世界叫作“息壤”；约850万km²。母树在东域正中央，王庭在母树里（地图俯视只画树冠）。'],chapters:['四域与地理','四域社会'],archive:'east'},
     south:{name:'南域',kicker:'四大域 · 环壤',subtitle:'法相 · 正名',mapTerrain:'高原 · 湖盆 · 沿海平原',desc:['风格底色：中国风。主导相：法相。','应对扎卡的路线是“正名”：封神、谥号、史官、祭祀规格，把认知固定在官方版本上，抗失真。主要组织：天庭。','南域自称“天下”，把世界叫作“环壤”；约1000万km²。天庭设在中墟上空。','稷安位于南域东缘，紧邻东域；两地之间隔着最窄的一段游离层支流，有浅滩渡口。'],chapters:['四域与地理','四域社会']},
-    center:{name:'中墟',kicker:'中央 · 约50–100万km²',subtitle:'扎卡封印之地 · 天庭上空',mapTerrain:'放射状裂开 · 黄道十二宫',desc:['中墟是四域交汇处，约50–100万km²；焊缝最密，也最薄。','各域支流汇流之处是中墟，即扎卡封印之地，也是本世界源变之始。','天庭设在中墟上空；黄道十二宫也在中墟，借在封印上举办试炼变相增强封印。'],chapters:['寰宇','历史分期','四域与地理']},
+    center:{name:'中墟',kicker:'中央 · 极危源区约50–100万km²',subtitle:'扎卡爆发源头 · 天庭上空',mapTerrain:'驳杂源 · 时空碎片 · 黄道十二宫',desc:['中墟是扎卡爆发的源头所在；比四域之外未成型的无垠海更恐怖，充满驳杂源、时空碎片与无法形成固定地域的区域，约50–100万km²。','它不计入稳定陆地：四域稳定陆地合计约3000万km²，中墟作为极危源区另计。','天庭设在中墟上空；黄道十二宫是雅典娜有意放在其中的相对安全试炼飞地——安全只指她理出的稳定路线／封闭区，不表示中墟整体安全。'],chapters:['寰宇','历史分期','四域与地理']},
     sea:{name:'无垠海',kicker:'四域之外 · 世界海面',subtitle:'真实的海 · 沿岸为侵蚀带',boundary:true,mapTerrain:'四域支流 · 侵蚀带',desc:['四域之外的海面称“无垠海”。地图外缘按此标注。','无垠海是真实地名，沿岸浅海仍属侵蚀带；学名“游离层”的未固定源层与之相接，但不与海互替。'],chapters:['寰宇','四域与地理']},
     jian:{name:'稷安',kicker:'南域东缘 · 紧邻东域',subtitle:'美食都城 · 饕餮封印之地',mapTerrain:'三面环山 · 山间盆地／河谷',desc:['享誉天下的美食都城，也是饕餮封印之地与龙云旅程的起点。','位于南域东缘，三面环山，山间盆地／河谷；主山脉平缓小弯，只一条支脉半环抱盆地，不完整圈城，一面开口朝东。与东域之间隔着最窄的一段游离层支流，水浅处有渡口与浅滩，往来靠渡船。','封印不靠阵法，靠“城里一直有饭吃”这个被事实支撑的共同信念。'],chapters:['稷安','关键角色'],archive:'jian'},
     fifth:{name:'第五块板',kicker:'待定提案',subtitle:'正在长出来的新陆壳',desc:['游离层之外，另有一块正在长出来的陆壳，比四域都年轻。四域的人不知道它存在。','【提案】灭世魔星的流放地可以就放在那里——第二部的故事，是魔星促成新旧大陆的第一次交流，以及两边在磨合里互相伤害。'],chapters:['寰宇'],ghost:true}
@@ -124,18 +124,18 @@
     <g class="wm-region" data-region="west" role="button" tabindex="0" aria-label="打开西域档案"><path class="wm-hit" d="M 55 320 L 300 320 L 528 460 L 520 800 L 230 800 L 64 730 Z"></path><title>西域 · 诸壤｜陆地约250万km²</title></g>
     <g class="wm-region" data-region="east" role="button" tabindex="0" aria-label="打开东域档案"><path class="wm-hit" d="M 1220 248 L 1505 232 L 1660 300 L 1650 640 L 1530 790 L 1330 900 L 1170 948 L 1118 760 L 1220 520 Z"></path><title>东域 · 息壤｜约850万km²｜母树·王庭</title></g>
     <g class="wm-region" data-region="south" role="button" tabindex="0" aria-label="打开南域档案"><path class="wm-hit" d="M 58 555 L 390 525 L 700 522 L 1000 558 L 1108 690 L 1050 935 L 900 1015 L 600 1086 L 250 1088 L 96 890 Z"></path><title>南域 · 天下｜环壤｜约1000万km²</title></g>
-    <g class="wm-region" data-region="center" role="button" tabindex="0" aria-label="打开中墟档案"><path class="wm-hit" d="M 745 420 L 1090 420 L 1105 605 L 940 632 L 760 610 Z"></path><title>中墟｜约50–100万km²｜天庭上空·黄道十二宫</title></g>
+    <g class="wm-region" data-region="center" role="button" tabindex="0" aria-label="打开中墟档案"><path class="wm-hit" d="M 745 420 L 1090 420 L 1105 605 L 940 632 L 760 610 Z"></path><title>中墟｜极危源区约50–100万km²｜天庭上空·黄道十二宫</title></g>
     <g class="wm-region" data-region="jian" role="button" tabindex="0" aria-label="打开稷安档案"><path class="wm-hit" d="M 730 744 L 1016 744 L 1016 900 L 730 900 Z"></path><title>稷安｜南域东缘·三面环山｜饕餮</title></g>
   </svg>`}
   function worldmapView(){
     return '<section class="archive-screen worldmap-screen">'+
       screenTopbar('universe','我们的宇宙 <span>/</span> 本世界')+
-      '<div class="worldmap-body"><div class="worldmap-head"><div class="eyebrow">WORLD MAP · 本世界</div><h1>本世界 <span>四块还没焊上的板</span></h1><p>一颗还没长完的球。四块陆壳围着中墟，四域之外是无垠海。点按图中区域可打开档案，下方也有区域索引。<strong>2026-12-27 世界实绘图。</strong></p></div>'+
+      '<div class="worldmap-body"><div class="worldmap-head"><div class="eyebrow">WORLD MAP · 本世界</div><h1>本世界 <span>四块还没焊上的板</span></h1><p>一颗还没长完的球。四块陆壳围着中墟，四域之外是无垠海。作品／跨世界层称这个世界为“环壤”；世界内四域各有称呼。点按图中区域可打开档案，下方也有区域索引。<strong>2026-12-27 世界实绘图。</strong></p></div>'+
       '<div class="worldmap-stage worldmap-live">'+worldmapSvg363()+'</div>'+
-      '<div class="worldmap-legend"><span><i class="wl-dot"></i>点按地图区域／下方索引打开档案</span><span>稳定陆地约 3050–3100 万 km²（北域变动外缘不计）</span></div>'+
+      '<div class="worldmap-legend"><span><i class="wl-dot"></i>点按地图区域／下方索引打开档案</span><span>四域稳定陆地约 3000 万 km²（北域变动外缘不计）；中墟极危源区另计 50–100 万 km²</span></div>'+
       '<div class="worldmap-links"><button class="tiny-button" data-region="north">北域</button><button class="tiny-button" data-region="west">西域</button><button class="tiny-button" data-region="east">东域</button><button class="tiny-button" data-region="south">南域</button><button class="tiny-button" data-region="center">中墟</button><button class="tiny-button" data-region="jian">稷安</button><button class="tiny-button" data-region="sea">无垠海</button><button class="tiny-button" data-region="fifth">第五块板（提案）</button><button class="tiny-button" data-view="catalog">设定目录</button><button class="tiny-button" data-view="notes">我的补充</button><button class="tiny-button" data-planet="origin">源与寰宇档案</button><button class="tiny-button" data-planet="story">人物与故事档案</button><button class="tiny-button" data-open="'+chapterIndexByTitle('四域社会')+'">四域社会</button></div>'+
       '</div>'+
-      '<div class="archive-disclaimer">2026-12-27 世界实绘图：四域稳定陆地约 3050–3100 万 km²，北域外缘为变动带、不计入；四域之外为无垠海。可点地图区域或下方区域索引打开档案；面积与地名均取自作者层定案。</div>'+
+      '<div class="archive-disclaimer">2026-12-27 世界实绘图：四域稳定陆地约 3000 万 km²，北域外缘为变动带、不计入；中墟是另计约 50–100 万 km² 的极危源区，不计入稳定陆地；四域之外为无垠海。可点地图区域或下方区域索引打开档案；面积与地名均取自作者层定案。</div>'+
       '</section>';
   }
   function factionView(id){
